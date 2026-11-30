@@ -1,5 +1,4 @@
-﻿
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 
 const news = [
@@ -110,6 +109,7 @@ const cs2Items = [
 const games = [
   {
     id: 'gta',
+    platforms: ['Steam', 'PlayStation', 'Xbox'],
     name: 'Grand Theft Auto V',
     price: 189,
     image: '/images/ключи 1 картинка 2.png',
@@ -117,6 +117,7 @@ const games = [
   },
   {
     id: 'resident',
+    platforms: ['Steam', 'PlayStation', 'Xbox'],
     name: 'Resident Evil 4',
     price: 1599,
     image: '/images/ключи 1 картинка 3.png',
@@ -124,6 +125,7 @@ const games = [
   },
   {
     id: 'farcry',
+    platforms: ['Steam', 'PlayStation', 'Xbox'],
     name: 'Far Cry 6',
     price: 569,
     image: '/images/ключи 1 первая игра.png',
@@ -131,6 +133,7 @@ const games = [
   },
   {
     id: 'cyberpunk2077',
+    platforms: ['Steam', 'PlayStation', 'Xbox'],
     name: 'Cyberpunk 2077',
     price: 799,
     image: '/images/games/cyberpunk-2077.png',
@@ -138,6 +141,7 @@ const games = [
   },
   {
     id: 'witcher3',
+    platforms: ['Steam', 'PlayStation', 'Xbox', 'Nintendo'],
     name: 'The Witcher 3: Wild Hunt',
     price: 499,
     image: '/images/games/witcher-3-wild-hunt.png',
@@ -145,6 +149,7 @@ const games = [
   },
   {
     id: 'rdr2',
+    platforms: ['Steam', 'PlayStation', 'Xbox'],
     name: 'Red Dead Redemption 2',
     price: 1299,
     image: '/images/games/red-dead-redemption-2.png',
@@ -152,6 +157,7 @@ const games = [
   },
   {
     id: 'eldenring',
+    platforms: ['Steam', 'PlayStation', 'Xbox'],
     name: 'Elden Ring',
     price: 2499,
     image: '/images/games/elden-ring.png',
@@ -159,6 +165,7 @@ const games = [
   },
   {
     id: 'hogwartslegacy',
+    platforms: ['Steam', 'PlayStation', 'Xbox', 'Nintendo'],
     name: 'Hogwarts Legacy',
     price: 1799,
     image: '/images/games/hogwarts-legacy.png',
@@ -166,6 +173,7 @@ const games = [
   },
   {
     id: 'godofwar',
+    platforms: ['Steam', 'PlayStation'],
     name: 'God of War',
     price: 1999,
     image: '/images/games/god-of-war.png',
@@ -173,6 +181,7 @@ const games = [
   },
   {
     id: 'detroit',
+    platforms: ['Steam', 'PlayStation'],
     name: 'Detroit: Become Human',
     price: 699,
     image: '/images/games/detroit-become-human.png',
@@ -180,6 +189,7 @@ const games = [
   },
   {
     id: 'assassinscreed',
+    platforms: ['Steam', 'PlayStation', 'Xbox'],
     name: "Assassin’s Creed Valhalla",
     price: 899,
     image: '/images/games/assassins-creed-valhalla.png',
@@ -203,6 +213,59 @@ const codeVeinVersions = [
     price: 449,
     discount: '−85%',
     image: '/images/ключи 2 игра делюкс версия.png',
+  },
+];
+
+const newReleases = [
+  {
+    id: 'gta6',
+    title: 'Grand Theft Auto VI',
+    genre: 'Приключение · Экшен · Открытый мир',
+    description: 'Возвращение в Леониду и Вайс-Сити. Новая история, большой открытый мир и два главных героя.',
+    image: '/images/new-games/gta-vi.jpg',
+    platforms: 'PlayStation 5 · Xbox Series X|S',
+    platformList: ['PlayStation 5', 'Xbox Series X|S'],
+    price: 5999,
+  },
+  {
+    id: 'winx',
+    title: 'Winx Club: Moonlight Quest',
+    genre: 'Приключение · Фэнтези',
+    description: 'Магическое приключение во вселенной Winx с любимыми героинями и волшебными локациями.',
+    image: '/images/new-games/winx-moonlight-quest.jpg',
+    platforms: 'PC · PlayStation · Xbox · Nintendo Switch',
+    platformList: ['Steam', 'PlayStation', 'Xbox', 'Nintendo Switch'],
+    price: 2499,
+  },
+  {
+    id: 'zelda',
+    title: 'The Legend of Zelda: Ocarina of Time',
+    genre: 'Приключение · Экшен',
+    description: 'Исследование большого фэнтезийного мира, загадки, открытия и путешествие по королевству.',
+    image: '/images/new-games/zelda-ocarina-of-time.jpg',
+    platforms: 'Nintendo',
+    platformList: ['Nintendo Switch 2'],
+    price: 4999,
+  },
+  {
+    id: 'fm27',
+    title: 'Football Manager 27',
+    genre: 'Спортивный симулятор · Стратегия',
+    description: 'Создай собственную футбольную историю: управляй клубом, собирай команду и принимай решения.',
+    image: '/images/new-games/football-manager-27.jpg',
+    platforms: 'PC · Steam',
+    platformList: ['Steam'],
+    price: 3999,
+  },
+  {
+    id: 'barbie',
+    title: 'Barbie Rewind',
+    genre: 'Приключение · Семейная игра',
+    description: 'Яркое приключение в узнаваемом мире Barbie с атмосферой ретро и исследованием.',
+    image: '/images/new-games/barbie-rewind.jpg',
+    platforms: 'PC · PlayStation · Xbox · Nintendo Switch',
+    platformList: ['Steam', 'PlayStation', 'Xbox', 'Nintendo Switch'],
+    price: 1999,
   },
 ];
 
@@ -236,9 +299,11 @@ function App() {
   const [wonItem, setWonItem] = useState(null);
 
   const [keySearch, setKeySearch] = useState('');
-  const [keyGameFilter, setKeyGameFilter] = useState('Все игры');
+  const [keyGameFilter, setKeyGameFilter] = useState('Все платформы');
   const [keyPriceFilter, setKeyPriceFilter] = useState('Любая цена');
   const [keySort, setKeySort] = useState('По алфавиту (А–Я)');
+  const [activeNewRelease, setActiveNewRelease] = useState(0);
+  const [selectedPlatform, setSelectedPlatform] = useState('Steam');
 
   const [selectedGame, setSelectedGame] = useState('codevein');
   const [selectedVersion, setSelectedVersion] = useState('deluxe');
@@ -280,7 +345,7 @@ function App() {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.message || 'Не удалось загрузить данные аккаунта.');
+      throw new Error(result.message || 'Не удалось загрузить данные аккаунта');
     }
 
     setBalance(Number(result.data.balance ?? 0));
@@ -299,7 +364,7 @@ function App() {
   };
 
   const apiRequest = async (path, method = 'GET', body) => {
-    if (!token) throw new Error('Сначала войдите в аккаунт.');
+    if (!token) throw new Error('Сначала войдите в аккаунт');
 
     const response = await fetch(path, {
       method,
@@ -312,12 +377,20 @@ function App() {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.message || 'Не удалось выполнить операцию.');
+      throw new Error(result.message || 'Не удалось выполнить операцию');
     }
 
     return result;
   };
 
+
+  useEffect(() => {
+    if (page !== 'keys') return undefined;
+    const carouselTimer = window.setInterval(() => {
+      setActiveNewRelease((current) => (current + 1) % newReleases.length);
+    }, 6000);
+    return () => window.clearInterval(carouselTimer);
+  }, [page]);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -336,7 +409,7 @@ function App() {
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-          throw new Error(result.message || 'Сессия истекла. Войдите снова.');
+          throw new Error(result.message || 'Сессия истекла. Войдите снова');
         }
 
         const user = result.data;
@@ -408,14 +481,14 @@ function App() {
 
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message || 'Не удалось выполнить авторизацию.'
+          result.message || 'Не удалось выполнить авторизацию'
         );
       }
 
       const user = result.data;
 
       if (!user.token) {
-        throw new Error('Сервер не вернул токен авторизации.');
+        throw new Error('Сервер не вернул токен авторизации');
       }
 
       localStorage.setItem('gamehub_token', user.token);
@@ -429,7 +502,7 @@ function App() {
       openPage('home');
     } catch (error) {
       setAuthError(
-        error.message || 'Не удалось подключиться к серверу.'
+        error.message || 'Не удалось подключиться к серверу'
       );
     } finally {
       setAuthLoading(false);
@@ -450,7 +523,7 @@ function App() {
 
   const saveProfile = async () => {
     if (!token) {
-      setNotice('Необходимо войти в аккаунт.');
+      setNotice('Необходимо войти в аккаунт');
       return;
     }
 
@@ -458,7 +531,7 @@ function App() {
     const updatedEmail = email.trim();
 
     if (!updatedUsername || !updatedEmail) {
-      setNotice('Заполните имя пользователя и email.');
+      setNotice('Заполните имя пользователя и email');
       return;
     }
 
@@ -481,7 +554,7 @@ function App() {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || 'Не удалось сохранить профиль.');
+        throw new Error(result.message || 'Не удалось сохранить профиль');
       }
 
       setUserName(result.data.username);
@@ -490,7 +563,7 @@ function App() {
 
       setNotice('Изменения успешно сохранены!');
     } catch (error) {
-      setNotice(error.message || 'Ошибка сохранения профиля.');
+      setNotice(error.message || 'Ошибка сохранения профиля');
     } finally {
       setProfileSaving(false);
     }
@@ -552,7 +625,7 @@ function App() {
     if (!selectedCase || isSpinning) return;
 
     if (!token) {
-      setNotice('Чтобы открыть кейс, войдите в аккаунт.');
+      setNotice('Чтобы открыть кейс, войдите в аккаунт');
       openPage('login');
       return;
     }
@@ -595,7 +668,7 @@ function App() {
         setWonItem(winningItem);
       }, 7100);
     } catch (error) {
-      setNotice(error.message || 'Не удалось открыть кейс.');
+      setNotice(error.message || 'Не удалось открыть кейс');
     } finally {
       setAccountLoading(false);
     }
@@ -621,7 +694,7 @@ function App() {
           className={['keys', 'game', 'purchase', 'payment', 'card'].includes(activePage) ? 'active' : ''}
           onClick={() => openPage('keys')}
         >
-          КЛЮЧИ
+          ИГРЫ
         </button>
 
         <button
@@ -652,8 +725,8 @@ function App() {
     .filter((g) => g.name.toLowerCase().includes(keySearch.toLowerCase()))
     .filter(
       (g) =>
-        keyGameFilter === 'Все игры' ||
-        (keyGameFilter === 'Steam' && true)
+        keyGameFilter === 'Все платформы' ||
+        (g.platforms || ['Steam']).includes(keyGameFilter)
     )
     .filter((g) =>
       keyPriceFilter === 'Любая цена'
@@ -710,7 +783,7 @@ function App() {
 
   const completeOrder = async () => {
     if (!token) {
-      setNotice('Для покупки необходимо войти в аккаунт.');
+      setNotice('Для покупки необходимо войти в аккаунт');
       openPage('login');
       return;
     }
@@ -744,7 +817,7 @@ function App() {
       setCardCvc('');
       openPage('success');
     } catch (error) {
-      setNotice(error.message || 'Не удалось оформить покупку.');
+      setNotice(error.message || 'Не удалось оформить покупку');
       if (error.message?.toLowerCase().includes('баланс')) {
         setTimeout(() => openPage('balance'), 900);
       }
@@ -762,9 +835,9 @@ function App() {
         method: topUpMethod,
       });
       setBalance(Number(result.data.balance));
-      setNotice(`Баланс пополнен на ${topUpAmount} ₽ (демонстрационная операция).`);
+      setNotice(`Баланс пополнен на ${topUpAmount} ₽`);
     } catch (error) {
-      setNotice(error.message || 'Не удалось пополнить баланс.');
+      setNotice(error.message || 'Не удалось пополнить баланс');
     } finally {
       setAccountLoading(false);
     }
@@ -793,9 +866,9 @@ function App() {
           ? { ...item, withdrawal_status: 'pending' }
           : item
       ));
-      setTradeMessage('Заявка отправлена. Ожидайте приема трейда от продавца.');
+      setTradeMessage('Заявка отправлена. Ожидайте приема трейда от продавца');
     } catch (error) {
-      setTradeMessage(error.message || 'Не удалось отправить заявку.');
+      setTradeMessage(error.message || 'Не удалось отправить заявку');
     } finally {
       setTradeSaving(false);
     }
@@ -803,7 +876,17 @@ function App() {
 
   const renderFooter = () => (
     <footer className="footer">
-      GAMEHUB <span>© 2026</span>
+      <div className="footer-brand">
+        <strong>GAME<span>HUB</span></strong>
+        <p>Твоя игровая вселенная начинается здесь</p>
+      </div>
+      <div className="footer-bottom">
+        <div className="footer-copy">© 2026 GAMEHUB. Все права защищены.</div>
+        <div className="footer-contact">
+          <span>КОНТАКТЫ</span>
+          <a href="mailto:name@gmail.com">name@gmail.com</a>
+        </div>
+      </div>
     </footer>
   );
 
@@ -1230,38 +1313,112 @@ function App() {
           {renderHeader('keys')}
 
           <section className="keys-page">
+            <section className="new-releases-section">
+              <div className="new-releases-heading">
+                <div>
+                  <p className="eyebrow">GAMEHUB SELECT</p>
+                  <h1>НОВИНКИ</h1>
+                  <p>Самые ожидаемые игровые релизы</p>
+                </div>
+                <div className="release-controls">
+                  <button aria-label="Предыдущая игра" onClick={() => setActiveNewRelease((activeNewRelease - 1 + newReleases.length) % newReleases.length)}>‹</button>
+                  <span>{activeNewRelease + 1} / {newReleases.length}</span>
+                  <button aria-label="Следующая игра" onClick={() => setActiveNewRelease((activeNewRelease + 1) % newReleases.length)}>›</button>
+                </div>
+              </div>
+
+              <article
+                className="new-release-slide"
+                role="button"
+                tabIndex={0}
+                aria-label={`Подробнее и купить: ${newReleases[activeNewRelease].title}`}
+                onClick={() => {
+                  const release = newReleases[activeNewRelease];
+                  setSelectedGame(release.id);
+                  setSelectedPlatform(release.platformList[0]);
+                  setSelectedProduct(null);
+                  openPage('game');
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    const release = newReleases[activeNewRelease];
+                    setSelectedGame(release.id);
+                    setSelectedPlatform(release.platformList[0]);
+                    setSelectedProduct(null);
+                    openPage('game');
+                  }
+                }}
+              >
+                {renderProductImage(
+                  newReleases[activeNewRelease].image,
+                  newReleases[activeNewRelease].title,
+                  'new-release-image'
+                )}
+                <div className="new-release-shade" />
+                <div className="new-release-content">
+                  <span className="release-tag">НОВИНКА</span>
+                  <h2>{newReleases[activeNewRelease].title}</h2>
+                  <p className="release-genre">{newReleases[activeNewRelease].genre}</p>
+                  <p className="release-description">{newReleases[activeNewRelease].description}</p>
+                  <p className="release-platforms">{newReleases[activeNewRelease].platforms}</p>
+                  <span className="release-buy-button">Подробнее и купить · от {newReleases[activeNewRelease].price.toLocaleString('ru-RU')} ₽ →</span>
+                </div>
+              </article>
+              <div className="release-dots">
+                {newReleases.map((release, index) => (
+                  <button key={release.id} aria-label={`Показать ${release.title}`} className={index === activeNewRelease ? 'active' : ''} onClick={() => setActiveNewRelease(index)} />
+                ))}
+              </div>
+            </section>
+
+            <section className="code-vein-hit">
+              <div className="hit-heading">
+                <p className="eyebrow">ВЫБОР GAMEHUB</p>
+                <h2>ХИТ НЕДЕЛИ</h2>
+              </div>
+              <div className="hit-content">
+                {renderProductImage(codeVeinVersions[1].image, 'Code Vein Deluxe Edition', 'hit-cover')}
+                <div className="hit-info">
+                  <span className="hit-label">CODE VEIN</span>
+                  <h3>Погрузись в мир постапокалиптической истории</h3>
+                  <p>Выбери подходящее издание — Standard или Deluxe — и отправляйся в путешествие.</p>
+                  <div className="hit-editions">
+                    {codeVeinVersions.map((version) => (
+                      <button key={version.id} onClick={() => {
+                        setSelectedGame('codevein');
+                        setSelectedVersion(version.id);
+                        beginPurchase({ ...version, gameName: 'Code Vein', image: version.image });
+                      }}>
+                        <span>{version.name}</span>
+                        <strong>{version.price} ₽</strong>
+                        <small>Выбрать издание →</small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
             <div className="key-filters">
               <label className="case-search">
-                <input
-                  placeholder="ПОИСК"
-                  value={keySearch}
-                  onChange={(e) => setKeySearch(e.target.value)}
-                />
+                <input placeholder="ПОИСК ИГРЫ" value={keySearch} onChange={(e) => setKeySearch(e.target.value)} />
                 <span className="search-icon" />
               </label>
-
-              <select
-                value={keyGameFilter}
-                onChange={(e) => setKeyGameFilter(e.target.value)}
-              >
-                <option>Все игры</option>
+              <select value={keyGameFilter} onChange={(e) => setKeyGameFilter(e.target.value)}>
+                <option>Все платформы</option>
                 <option>Steam</option>
+                <option>PlayStation</option>
+                <option>Xbox</option>
+                <option>Nintendo</option>
               </select>
-
-              <select
-                value={keyPriceFilter}
-                onChange={(e) => setKeyPriceFilter(e.target.value)}
-              >
+              <select value={keyPriceFilter} onChange={(e) => setKeyPriceFilter(e.target.value)}>
                 <option>Любая цена</option>
                 <option>До 500 ₽</option>
                 <option>500–1000 ₽</option>
                 <option>От 1000 ₽</option>
               </select>
-
-              <select
-                value={keySort}
-                onChange={(e) => setKeySort(e.target.value)}
-              >
+              <select value={keySort} onChange={(e) => setKeySort(e.target.value)}>
                 <option>По алфавиту (А–Я)</option>
                 <option>По алфавиту (Я–А)</option>
                 <option>Сначала дешевле</option>
@@ -1269,65 +1426,21 @@ function App() {
               </select>
             </div>
 
-            {!keySearch && keyGameFilter === 'Все игры' && (
-              <h2 className="section-title">ПОПУЛЯРНЫЕ</h2>
-            )}
-
+            <h2 className="section-title">КАТАЛОГ ИГР</h2>
             <div className="key-grid">
               {filteredGames.map((game) => (
-                <button
-                  className="key-game-card"
-                  key={game.id}
-                  onClick={() => {
-                    setSelectedGame(game.id);
-                    setSelectedProduct({ ...game, gameName: game.name, name: 'Ключ' });
-                    openPage('game');
-                  }}
-                >
+                <button className="key-game-card" key={game.id} onClick={() => {
+                  setSelectedGame(game.id);
+                  setSelectedPlatform((game.platforms || ['Steam'])[0]);
+                  setSelectedProduct({ ...game, gameName: game.name, name: 'Ключ' });
+                  openPage('game');
+                }}>
                   {renderProductImage(game.image, game.name)}
-                  <span className="key-game-price">
-                    от {game.price} руб.
-                  </span>
+                  <span className="key-game-price">от {game.price} руб.</span>
                 </button>
               ))}
+              {filteredGames.length === 0 && <p className="empty-search">По выбранным параметрам игры не найдены.</p>}
             </div>
-
-            {(!keySearch || 'code vein'.includes(keySearch.toLowerCase())) && (
-              <section className="code-vein-row">
-                <h2 className="section-title">CODE VEIN</h2>
-
-                {codeVeinVersions.map((version) => (
-                  <article className="version-card" key={version.id}>
-                    {renderProductImage(
-                      version.image,
-                      `Code Vein ${version.name}`,
-                      'version-cover'
-                    )}
-
-                    <div className="version-info">
-                      <h3>{version.name}</h3>
-                      <p>ЭКОНОМИЯ {version.discount}</p>
-                      <strong>{version.price} руб.</strong>
-
-                      <button
-                        className="buy-button"
-                        onClick={() => {
-                          setSelectedGame('codevein');
-                          setSelectedVersion(version.id);
-                          beginPurchase({
-                            ...version,
-                            gameName: 'Code Vein',
-                            image: version.image,
-                          });
-                        }}
-                      >
-                        КУПИТЬ <span>▱</span>
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </section>
-            )}
           </section>
 
           {renderFooter()}
@@ -1337,50 +1450,38 @@ function App() {
       {page === 'game' && (
         <>
           {renderHeader('game')}
-
           <section className="game-detail-page">
-            <button className="back-button" onClick={() => openPage('keys')}>
-              НАЗАД
-            </button>
-
-            <div className="game-detail-grid">
-              {renderProductImage(
-                games.find((g) => g.id === selectedGame)?.image || '/images/ключи 1 первая игра.png',
-                `Обложка игры ${games.find((g) => g.id === selectedGame)?.name || ''}`,
-                'game-detail-cover'
-              )}
-
-              <div>
-                <p className="eyebrow">GAMEHUB STORE</p>
-
-                <h1>{games.find((g) => g.id === selectedGame)?.name || 'Игровой ключ'}</h1>
-
-                <p className="game-description">
-                  {games.find((g) => g.id === selectedGame)?.description || 'Электронный ключ для выбранной игры.'}
-                </p>
-
-                <p className="game-description">
-                  Электронный ключ для активации игры
-                </p>
-
-                <button
-                  className="glass-button"
-                  onClick={() =>
-                    beginPurchase({
-                      ...games.find((g) => g.id === selectedGame),
-                      gameName: games.find((g) => g.id === selectedGame)?.name,
-                      name: 'Ключ',
-                    })
-                  }
-                >
-                  Купить от{' '}
-                  {games.find((g) => g.id === selectedGame)?.price} ₽
-                  <span>→</span>
-                </button>
-              </div>
-            </div>
+            <button className="back-button" onClick={() => openPage('keys')}>НАЗАД</button>
+            {(() => {
+              const game = games.find((item) => item.id === selectedGame)
+                || newReleases.find((item) => item.id === selectedGame);
+              const availablePlatforms = game?.platformList || game?.platforms || ['Steam'];
+              const gameTitle = game?.name || game?.title || 'Игровой ключ';
+              return (
+                <div className="game-detail-grid">
+                  {renderProductImage(game?.image || '/images/ключи 1 первая игра.png', `Обложка игры ${gameTitle}`, 'game-detail-cover')}
+                  <div>
+                    <p className="eyebrow">GAMEHUB STORE</p>
+                    <h1>{gameTitle}</h1>
+                    <p className="game-description">{game?.description || 'Электронный ключ для выбранной игры.'}</p>
+                    <p className="game-description">Выбери платформу, для которой нужна игра.</p>
+                    <label className="platform-select-label" htmlFor="game-platform">ПЛАТФОРМА</label>
+                    <select id="game-platform" className="game-platform-select" value={selectedPlatform} onChange={(event) => setSelectedPlatform(event.target.value)}>
+                      {availablePlatforms.map((platform) => <option key={platform} value={platform}>{platform}</option>)}
+                    </select>
+                    <button className="glass-button" onClick={() => beginPurchase({
+                      ...game,
+                      gameName: gameTitle,
+                      name: `Ключ · ${selectedPlatform}`,
+                      platform: selectedPlatform,
+                    })}>
+                      Купить за {Number(game?.price || 0).toLocaleString('ru-RU')} ₽ <span>→</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
           </section>
-
           {renderFooter()}
         </>
       )}
@@ -1632,7 +1733,7 @@ function App() {
                 <p className="success-title">Спасибо за покупку!</p>
 
                 <h1>
-                  Демо-заказ успешно оформлен! Спасибо, что выбираешь GAMEHUB.
+                  Заказ успешно оформлен! Спасибо, что выбираешь GAMEHUB!
                 </h1>
 
 
@@ -1915,7 +2016,7 @@ function App() {
                 <strong>{balance.toLocaleString('ru-RU')} руб.</strong>
               </div>
 
-              <p className="wallet-demo-note">Пополнение и покупки с баланса работают в демонстрационном режиме. Реальные платежи не выполняются.</p>
+              <p className="wallet-demo-note">Пополнение и покупки с баланса работают в демонстрационном режиме</p>
 
               <div className="topup-box">
                 <div className="topup-left">
@@ -1959,7 +2060,7 @@ function App() {
                     onClick={topUpBalance}
                     disabled={accountLoading}
                   >
-                    {accountLoading ? 'ОБРАБОТКА...' : 'ОПЛАТИТЬ (ДЕМО)'}
+                    {accountLoading ? 'ОБРАБОТКА...' : 'ОПЛАТИТЬ'}
                   </button>
                 </div>
               </div>
